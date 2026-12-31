@@ -7,9 +7,9 @@
     console.log("middleware hit");
     next();
  }
-app.use(logger);
-app.use(express.json());
- app.get("/",(req,res)=>{
+// app.use(logger);
+// app.use(express.json());//factory middleware
+ app.get("/",logger,(req,res)=>{
     res.send("hi1")
  })
 
