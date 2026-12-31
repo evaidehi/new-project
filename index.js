@@ -3,10 +3,12 @@
 //middleware is a nothing but a function
  const express=require("express")
  const app=express()
-app.use((req,res,next)=>{
+ function logger(req,res,next){
     console.log("middleware hit");
     next();
-})
+ }
+app.use(logger);
+app.use(express.json());
  app.get("/",(req,res)=>{
     res.send("hi1")
  })
