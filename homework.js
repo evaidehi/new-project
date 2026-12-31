@@ -21,7 +21,30 @@ const authenticate = (req, res, next) => {
 
   next();
 };
+// Task 3: 
+const verifyAge = (req, res, next) => {
+  const rawAge = req.body?.age;
+  const age = typeof rawAge === "number" ? rawAge : Number(rawAge);
 
+  if (rawAge === undefined || rawAge === null || rawAge === "" || Number.isNaN(age)) {
+    return res.status(400).json({ message: "Bad Request" });
+  }
+
+  if (age < 18) {
+    return res.status(403).json({ message: "Forbidden" });
+  }
+
+  next();
+};
+
+// Required Endpoints
+app.get("/movies", (req, res) => {
+  res.json({ movies: [] });
+});
+
+app.post("/book", authenticate, verifyAge, (req, res) => {
+  res.status(201).json({ message: "Ticket booked" });
+});
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:3000`);
